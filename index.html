@@ -50,8 +50,13 @@ figure:after{content:"";position:absolute;left:0;right:0;top:0;height:3px;backgr
 #tabs button{font:13px "JetBrains Mono",monospace;color:var(--ink);background:none;border:0;border-top:2px solid transparent;padding:12px 16px;white-space:nowrap;cursor:pointer}
 #tabs button[aria-pressed=true]{background:#0e1330;border-top-color:var(--green)}
 #focus{padding:0 16px;color:var(--green)}#list{padding:0 12px}
-</style></head><body><canvas id="c" aria-hidden="true"></canvas><div class="floor" aria-hidden="true"></div><div id="bar"></div><main>
-<header class="hero"><div><h1>Mohammad Subhan Pasha</h1>
+html{scroll-behavior:smooth;scroll-padding-top:70px}h1{font-size:clamp(28px,4.5vw,46px)}
+nav{position:sticky;top:env(safe-area-inset-top,0);z-index:4;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 20px;background:#080b1ad9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+#nl{display:flex;gap:18px;align-items:center}#nl .btn{margin:0;padding:6px 14px}#mb{display:none;background:none;border:0;color:var(--ink);font-size:24px}
+@media(max-width:760px){#mb{display:block}#nl{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#080b1a;padding:16px}#nl.on{display:flex}}
+form{display:grid;gap:10px;max-width:520px}input:not([type=range]),select,textarea{font:inherit;padding:12px;background:#0e1330;color:var(--ink);border:1px solid var(--line);border-radius:8px}form .btn{background:none;color:var(--ink);cursor:pointer}
+</style></head><body><canvas id="c" aria-hidden="true"></canvas><div class="floor" aria-hidden="true"></div><div id="bar"></div><nav><b>MSP</b><button id="mb" aria-label="Menu" aria-expanded="false">☰</button><div id="nl"><a href="#home">Home</a><a href="#work">Roles &amp; Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a><a class="btn" href="resume.pdf" download>Download Resume</a></div></nav><main>
+<header class="hero" id="home"><div><h1>Engineering the Future Across Cloud, AI, and Data</h1><p><strong>Mohammad Subhan Pasha.</strong> Multi-disciplinary engineer bridging client deployments, generative AI, enterprise infrastructure and data science.</p>
 <p><b>Forward Deployed Engineer</b> with a finance and accounts background.</p>
 <p>I go to the client problem, build the AI system, deploy it, and stay until it works in production.</p>
 <p>10+ years across banking operations, forex, ERP systems, solar project management and GST/TDS compliance.</p>
@@ -74,9 +79,9 @@ figure:after{content:"";position:absolute;left:0;right:0;top:0;height:3px;backgr
 <h2>Ask my terminal</h2>
 <input id="cmd" aria-label="Terminal command" placeholder="Type help, skills, projects or contact, then press Enter" autocomplete="off">
 <pre id="out" aria-live="polite">Ready.</pre>
-<h2>Projects by role</h2>
+<h2 id="work">Projects by role</h2>
 <div class="ide"><div id="tabs"></div><p id="focus"></p><ul id="list"></ul></div>
-<h2>Contact</h2><p>Call <a href="tel:+918143823453">+91 81438 23453</a><br>WhatsApp <a href="https://wa.me/919492987918" target="_blank" rel="noopener">+91 94929 87918</a><br><a href="https://github.com/mdsubhpash-devops-engineer" target="_blank" rel="noopener">github.com/mdsubhpash-devops-engineer</a></p>
+<h2 id="skills">Technical skills</h2><ul><li><h3>Cloud and DevOps</h3><p>In projects: AWS, Terraform, Docker, Kubernetes, Jenkins, GitHub Actions, Prometheus, Grafana<br><small>Learning: Azure, Istio, KEDA</small></p></li><li><h3>Machine learning and AI</h3><p>In projects: RAG, Gemini API, scikit-learn, LangGraph<br><small>Learning: PyTorch, TensorRT, Triton</small></p></li><li><h3>Data science and analytics</h3><p>In projects: Isolation Forest, SQL, pandas<br><small>Learning: Prophet, SHAP, PySpark</small></p></li><li><h3>Systems and languages</h3><p>In projects: Python, Bash, YAML, Linux, FastAPI<br><small>Learning: gRPC</small></p></li></ul><h2 id="about">Experience and achievements</h2><ul><li><h3>2026</h3><p>DevOps and DevSecOps with AWS and AI certification, Python Life</p></li><li><h3>2026</h3><p>AI prototypes including Fin-Swarm and a RAG assistant</p></li><li><h3>2022–2023</h3><p>Operations Executive and Deputy Manager, Fincare Small Finance Bank</p></li><li><h3>Finance</h3><p>Zone and State Accountant, Faizan-e-Haleemi</p></li><li><h3>2011–2013</h3><p>B.Com, Osmania University</p></li></ul><h2 id="contact">Contact</h2><form id="cf"><input name="n" required placeholder="Name" aria-label="Name"><input name="e" type="email" required placeholder="Email" aria-label="Email"><select name="r" aria-label="Role interest"><option>Forward Deployed Engineer</option><option>AI Engineer</option><option>DevOps Engineer</option><option>Data Scientist</option></select><textarea name="m" required rows="4" placeholder="Message" aria-label="Message"></textarea><button class="btn">Open in email app</button></form><p>Call <a href="tel:+918143823453">+91 81438 23453</a><br>WhatsApp <a href="https://wa.me/919492987918" target="_blank" rel="noopener">+91 94929 87918</a><br><a href="https://github.com/mdsubhpash-devops-engineer" target="_blank" rel="noopener">github.com/mdsubhpash-devops-engineer</a></p>
 <p>© 2026 Mohammad Subhan Pasha</p></main>
 <script>
 const $=i=>document.getElementById(i);
@@ -142,4 +147,8 @@ $('tabs').replaceChildren(...ROLES.map(x=>{const t=document.createElement('butto
 $('focus').textContent='# '+r.name+': '+r.focus;
 $('list').innerHTML=r.projects.map(([t,d,g,u])=>'<li><h3>'+t+'</h3><p>'+d+'<br><small>'+g+'</small><br>'+(u?'<a href="'+u+'" target="_blank" rel="noopener">Prototype: view code</a>':'<small>Roadmap</small>')+'</p></li>').join('')}
 show('fde');
+
+$('mb').onclick=()=>$('mb').setAttribute('aria-expanded',$('nl').classList.toggle('on'));
+$('nl').onclick=()=>{$('nl').classList.remove('on');$('mb').setAttribute('aria-expanded',false)};
+$('cf').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:mdsubhanpasha@gmail.com?subject='+encodeURIComponent('Role: '+d.get('r'))+'&body='+encodeURIComponent(d.get('m')+'\n\n'+d.get('n')+' ('+d.get('e')+')')};
 </script></body></html>
