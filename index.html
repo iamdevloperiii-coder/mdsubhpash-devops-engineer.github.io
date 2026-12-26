@@ -1,406 +1,52 @@
-﻿
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mohammad Subhan Pasha â€” Forward Deployed Engineer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#f6f3ec;--surface:#fffdf8;--surface-2:#eee8dc;--ink:#252b34;--muted:#68717c;
-  --line:rgba(37,43,52,.14);--accent:#9a763b;--accent-2:#526b88;--warn:#b7791f;--danger:#b94a54;
-  --radius:14px;--max:1120px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{
-  margin:0;background:
-    radial-gradient(900px 500px at 85% -10%,rgba(154,118,59,.08),transparent 60%),
-    radial-gradient(700px 420px at 10% 10%,rgba(82,107,136,.07),transparent 60%),
-    var(--bg);
-  color:var(--ink);font:400 15.5px/1.72 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.012em;
-}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}
-::selection{background:rgba(154,118,59,.20);color:var(--ink)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
-#bar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:60}
+$ErrorActionPreference = 'Stop'
+$path = (Resolve-Path .\index.html).Path
+Copy-Item $path "$path.bak" -Force
+$html = [IO.File]::ReadAllText($path, [Text.Encoding]::UTF8)
 
-/* Nav */
-nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(246,243,236,.90);border-bottom:1px solid var(--line)}
-.nav-in{max-width:var(--max);margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:.02em}
-.brand-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
-.nav-links{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.01em}
-.nav-links a{text-decoration:none;transition:color .2s}
-.nav-links a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font:500 14px/1 "Plus Jakarta Sans",sans-serif;text-decoration:none;cursor:pointer;transition:.2s}
-.btn:hover{border-color:rgba(37,43,52,.28);transform:translateY(-1px)}
-.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn.primary:hover{background:var(--accent);border-color:var(--accent)}
-.burger{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:18px;cursor:pointer}
+# Fix broken characters (mojibake)
+$cp = [Text.Encoding]::GetEncoding(1252)
+$html = [regex]::Replace($html, '[\u00C2-\u00F0][\u0080-\u00BF\u0152-\u0192\u02C6\u02DC\u2013-\u2122]{1,3}',
+  { param($m) [Text.Encoding]::UTF8.GetString($cp.GetBytes($m.Value)) })
 
-/* Hero */
-.hero{padding:76px 0 58px;display:grid;grid-template-columns:1.35fr .85fr;gap:52px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 "JetBrains Mono",monospace;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
-h1{margin:0;font:400 clamp(44px,6.2vw,72px)/1.02 "Instrument Serif",Georgia,serif;letter-spacing:-.025em}
-h1 em{font-style:italic;color:var(--accent-2)}
-.lead{margin:22px 0 14px;font-size:17px;line-height:1.7;color:var(--ink);max-width:58ch}
-.sub{margin:0 0 28px;color:var(--muted);font-size:14.5px;max-width:60ch}
-.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
-.meta-line{font:13px/1.6 "JetBrains Mono",monospace;color:var(--muted)}
+$section = @'
 
-.portrait-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 18px 44px rgba(37,43,52,.10)}
-.portrait-card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block}
-.portrait-foot{display:flex;justify-content:space-between;align-items:center;padding:12px 6px 4px;font:12px/1.4 "JetBrains Mono",monospace;color:var(--muted)}
-.status{color:var(--accent)}
-
-/* Code strip */
-.code-box{margin:12px 0 64px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.code-top{padding:10px 16px;border-bottom:1px solid var(--line);font:12px/1 "JetBrains Mono",monospace;color:var(--muted);display:flex;justify-content:space-between}
-pre{margin:0;padding:18px 20px;overflow-x:auto;font:13.5px/1.7 "JetBrains Mono",monospace;color:#3b4654}
-.kw{color:#526b88}.fn{color:#8b672e}.str{color:#9a5b27}
-
-/* Sections */
-section{padding:64px 0;border-top:1px solid var(--line)}
-.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:24px;flex-wrap:wrap}
-h2{margin:0;font:400 clamp(30px,3.8vw,42px)/1.12 "Instrument Serif",Georgia,serif;letter-spacing:-.015em}
-.sec-note{font-size:14px;color:var(--muted)}
-
-/* Selected work grid */
-.grid-5{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:linear-gradient(155deg,var(--surface),rgba(238,232,220,.58));border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:border-color .2s,transform .2s;box-shadow:0 8px 24px rgba(37,43,52,.045)}
-.card:hover{border-color:rgba(154,118,59,.42);transform:translateY(-2px)}
-.card h3{margin:0 0 9px;font-size:15.5px;font-weight:700;letter-spacing:-.01em}
-.card p{margin:0;font-size:14px;color:var(--muted)}
-.card a{display:inline-block;margin-top:12px;font:12.5px/1 "JetBrains Mono",monospace;color:var(--accent);text-decoration:none}
-
-/* Interactive demo + terminal */
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 10px 30px rgba(37,43,52,.05)}
-.range-row{margin:14px 0}
-.range-row label{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:6px}
-input[type=range]{width:100%;accent-color:var(--accent)}
-.verdict-box{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-#v{font:700 18px/1 "JetBrains Mono",monospace;letter-spacing:.08em}
-.term-in{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:13.5px/1.4 "JetBrains Mono",monospace}
-#out{margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;min-height:112px;font:13px/1.6 "JetBrains Mono",monospace;color:var(--accent-2);white-space:pre-wrap}
-
-/* Role IDE */
-.ide{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.tabs{display:flex;gap:4px;padding:10px 12px;background:rgba(37,43,52,.035);border-bottom:1px solid var(--line);overflow-x:auto}
-.tabs button{background:none;border:1px solid transparent;color:var(--muted);font:13px/1 "JetBrains Mono",monospace;padding:9px 14px;border-radius:9px;cursor:pointer;white-space:nowrap}
-.tabs button[aria-pressed=true]{background:var(--surface-2);color:var(--ink);border-color:var(--line)}
-.focus-line{margin:0;padding:14px 20px;border-bottom:1px solid var(--line);font:13px/1.5 "JetBrains Mono",monospace;color:var(--accent)}
-.proj-list{list-style:none;margin:0;padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
-.proj-item{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:16px}
-.proj-item h3{margin:0 0 6px;font-size:15px}
-.proj-item p{margin:0 0 10px;font-size:13.5px;color:var(--muted)}
-.tags{font:12px/1.5 "JetBrains Mono",monospace;color:var(--accent-2)}
-.proj-link{display:inline-block;margin-top:8px;font:12px/1 "JetBrains Mono",monospace;color:var(--accent);text-decoration:none}
-
-/* Skills & Timeline */
-.list-rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.list-rows li{display:grid;grid-template-columns:220px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
-.list-rows h3{margin:0;font-size:14px;font-weight:700;letter-spacing:.005em}
-.list-rows p{margin:0;color:var(--muted);font-size:14px;line-height:1.75}
-.list-rows small{color:var(--accent-2);font-family:"JetBrains Mono",monospace;font-size:12px}
-
-/* Contact */
-.contact-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px}
-form{display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-input:not([type=range]),select,textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
-.contact-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:grid;gap:14px;align-content:start}
-.contact-card a{color:var(--accent);text-decoration:none}
-footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-
-@media(max-width:840px){
-  .wrap{padding:0 20px}
-  .hero{padding:54px 0 42px;gap:32px}
-  .hero,.two-col,.contact-grid{grid-template-columns:1fr}
-  .list-rows li{grid-template-columns:1fr;gap:6px}
-  .burger{display:inline-flex}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;padding:18px 24px;background:var(--bg);border-bottom:1px solid var(--line)}
-  .nav-links.open{display:flex}
-}
-</style>
-</head>
-<body>
-<div id="bar"></div>
-<nav>
-  <div class="nav-in">
-    <a class="brand" href="#home"><span class="brand-dot"></span>MSP</a>
-    <button class="burger" id="mb" aria-label="Toggle navigation" aria-expanded="false">â˜°</button>
-    <div class="nav-links" id="nl">
-      <a href="#work">Work</a>
-      <a href="#roles">Roles &amp; Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <a class="btn" href="resume.pdf" download>Resume</a>
-    </div>
-  </div>
-</nav>
-
-<main class="wrap">
-  <header class="hero" id="home">
-    <div>
-      <div class="eyebrow">Forward Deployed Engineer Â· AI Â· Cloud Â· Data</div>
-      <h1>Systems that ship and <em>hold up</em> in production.</h1>
-      <p class="lead"><strong>Mohammad Subhan Pasha</strong> bridges finance-grade rigor with applied AI, cloud automation, and statistical modeling.</p>
-      <p class="sub">10+ years across banking operations, forex, ERP systems, solar project management, and GST/TDS complianceâ€”now building production-minded AI, DevOps, and analytics workflows.</p>
-      <div class="cta-row">
-        <a class="btn primary" href="https://wa.me/919492987918" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="btn" href="tel:+918143823453">Call</a>
-        <a class="btn" href="https://github.com/mdsubhpash-devops-engineer" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://linkedin.com/in/subhanpasha" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-      <div class="meta-line">India Â· Open to remote (US / UK hours) Â· <span id="role-cycle">Forward Deployed Engineer</span></div>
-    </div>
-
-    <aside class="portrait-card">
-      <img id="avatar" src="profile.png" alt="Mohammad Subhan Pasha">
-      <div class="portrait-foot">
-        <span>mohammad_subhan_pasha</span>
-        <span class="status">â— Open to work</span>
-      </div>
-    </aside>
-  </header>
-
-  <div class="code-box" aria-label="Engineer profile snippet">
-    <div class="code-top"><span>profile.py</span><span>python 3.12</span></div>
-    <pre><code><span class="kw">class</span> <span class="fn">ForwardDeployedEngineer</span>:
-    name  = <span class="str">"Mohammad Subhan Pasha"</span>
-    stack = [<span class="str">"RAG"</span>, <span class="str">"Agents"</span>, <span class="str">"FastAPI"</span>, <span class="str">"Docker"</span>, <span class="str">"SQL"</span>]
-
-    <span class="kw">def</span> <span class="fn">solve</span>(self, problem):
-        system = self.build(problem)
-        <span class="kw">return</span> self.deploy(system)</code></pre>
-  </div>
-
-  <section id="work">
+  <section id="fin-swarm">
     <div class="sec-head">
-      <h2>Selected work</h2>
-      <span class="sec-note">Core prototypes &amp; architecture patterns</span>
+      <h2>Fin-Swarm&trade;</h2>
+      <span class="sec-note">Featured project &middot; Fraud hides in the combination</span>
     </div>
+    <p class="lead">One transaction. Nine signals. Three decisions: <strong>ALLOW, REVIEW, or BLOCK</strong>. Every block is accompanied by a reason.</p>
+    <p>Fin-Swarm is a real-time financial fraud detection API built by Mohammad Subhan Pasha. A large amount alone can be genuine. A night transaction alone can be genuine. An international transaction alone can be genuine. Fraud appears when weak signals combine: high amount + night + international + far from home + unusual spending pattern. Fin-Swarm reads all signals together instead of judging one field at a time.</p>
     <div class="grid-5">
-      <article class="card"><h3>Fin-Swarmâ„¢</h3><p>Fraud detection API with a read-only SQL copilot, audit logs, and ALLOW / REVIEW / BLOCK decisions.</p><a href="https://github.com/iamdevloperiii-coder/fin-swarm" target="_blank" rel="noopener">View repository â†’</a></article>
-      <article class="card"><h3>Prompt firewall &amp; PII redaction</h3><p>Screens unsafe prompts and masks sensitive fields prior to inference.</p></article>
-      <article class="card"><h3>Agent FinOps dashboard</h3><p>Tracks token spend, latency, and call volume across models and agents.</p></article>
-      <article class="card"><h3>RAG knowledge engine</h3><p>Document-grounded retrieval with source citations and evaluation checks.</p></article>
-      <article class="card"><h3>LLM eval harness</h3><p>Automated regression gates that block releases on quality drops.</p></article>
+      <article class="card"><h3>The problem</h3><p>Rule-only systems block genuine customers and miss new fraud. Model-only systems give a score, but teams ask: why was this blocked?</p></article>
+      <article class="card"><h3>Dataset</h3><p>50,000 transactions. 49,000 normal, 1,000 fraud. A 2% fraud rate, a realistic imbalanced classification problem.</p></article>
+      <article class="card"><h3>Input signals</h3><p>Amount, hour, day of week, international flag, transactions in last 24 hours, 30-day average amount, and distance from home.</p></article>
+      <article class="card"><h3>Engineered features</h3><p>SHAP analysis revealed amount_ratio and is_night. A 95,000 payment is normal for one customer and shocking for another; the ratio captures personal abnormality.</p></article>
+      <article class="card"><h3>Decision logic</h3><p>Low probability: ALLOW. Medium: REVIEW by an analyst. High: BLOCK, always with named risk factors, never just a score.</p></article>
+      <article class="card"><h3>Verified fraud case</h3><p>95,000, hour 3, international, far from home, high velocity. Result: probability 1.0, BLOCKED, with 6 risk factors.</p></article>
+      <article class="card"><h3>Verified normal case</h3><p>500, hour 14, domestic, near home, normal velocity. Result: probability 0.0, ALLOWED.</p></article>
+      <article class="card"><h3>API endpoints</h3><p>GET /health for model and database status. POST /predict for decision and reasons. POST /copilot for analyst queries.</p></article>
+      <article class="card"><h3>SQL copilot</h3><p>Analysts run read-only SELECT queries on transactions. Non-SELECT queries are rejected. Example result: 49,000 normal vs 1,000 fraud.</p></article>
+      <article class="card"><h3>Explainability</h3><p>Every BLOCK and REVIEW returns human-readable risk factors. SHAP analysis shows which features drive predictions.</p></article>
+      <article class="card"><h3>Evaluation</h3><p>Hard-case evals with ambiguous fraud and travel-normal cases, plus evaluation on a real credit card fraud dataset.</p></article>
+      <article class="card"><h3>Tech stack</h3><p>Python, FastAPI, scikit-learn, SQLite, Docker, pytest, and GitHub Actions CI that builds the image on every push.</p></article>
     </div>
-  </section>
-
-  <section>
-    <div class="sec-head">
-      <h2>Interactive checks</h2>
-      <span class="sec-note">65% ML + 35% rules scoring &amp; quick CLI</span>
+    <p style="margin-top:22px">Not a notebook model. A deployable decision system: trained model, REST API, explainable decisions, analyst SQL copilot, tests, Docker, and CI. That is the difference between a model and a product.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://github.com/iamdevloperiii-coder/fin-swarm" target="_blank" rel="noopener">View Fin-Swarm&trade; on GitHub</a>
     </div>
-    <div class="two-col">
-      <div class="panel">
-        <h3 style="margin:0 0 6px">Fin-Swarm scoring demo</h3>
-        <p style="margin:0 0 14px;color:var(--muted);font-size:14px">Illustrative thresholds for policy review.</p>
-        <div class="range-row"><label><span>ML risk score</span><b id="mo">55</b></label><input id="m" type="range" max="100" value="55"></div>
-        <div class="range-row"><label><span>Rules risk score</span><b id="ro">40</b></label><input id="r" type="range" max="100" value="40"></div>
-        <div class="verdict-box">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted)">Score: <b id="s" style="color:var(--ink)">50</b></span>
-          <span id="v">REVIEW</span>
-        </div>
-      </div>
-      <div class="panel">
-        <h3 style="margin:0 0 6px">Ask my terminal</h3>
-        <input class="term-in" id="cmd" placeholder="Type help, skills, projects, or contact + Enter" autocomplete="off">
-        <pre id="out">Ready. Try "help".</pre>
-      </div>
-    </div>
+    <p class="meta-line">Fin-Swarm&trade; is an original project by Mohammad Subhan Pasha &middot; Copyright &copy; 2026 mdsubhanpasha &middot; All rights reserved</p>
   </section>
+'@
 
-  <section id="roles">
-    <div class="sec-head">
-      <h2>Projects by role</h2>
-      <span class="sec-note">23-project matrix across four engineering tracks</span>
-    </div>
-    <div class="ide">
-      <div class="tabs" id="tabs"></div>
-      <p class="focus-line" id="focus"></p>
-      <ul class="proj-list" id="list"></ul>
-    </div>
-  </section>
+# Remove any old Fin-Swarm section, then insert after "Selected work"
+$html = [regex]::Replace($html, '(?s)\s*<section id="fin-swarm".*?</section>', '')
+$work = [regex]::Match($html, '(?s)<section id="work">.*?</section>')
+if (-not $work.Success) { throw 'Work section not found' }
+$html = $html.Insert($work.Index + $work.Length, "`r`n" + $section)
 
-  <section id="skills">
-    <div class="sec-head"><h2>Technical skills</h2></div>
-    <ul class="list-rows">
-      <li><h3>Cloud &amp; DevOps</h3><p>AWS, Terraform, Docker, Kubernetes, Jenkins, GitHub Actions, Prometheus, Grafana<br><small>Expanding: Azure, Istio, KEDA</small></p></li>
-      <li><h3>Machine Learning &amp; AI</h3><p>RAG, Gemini API, scikit-learn, LangGraph<br><small>Expanding: PyTorch, TensorRT, Triton</small></p></li>
-      <li><h3>Data Science &amp; Analytics</h3><p>Isolation Forest, SQL, pandas, Kaggle benchmarking<br><small>Expanding: Prophet, SHAP, PySpark</small></p></li>
-      <li><h3>Systems &amp; Languages</h3><p>Python, Bash, YAML, Linux, FastAPI<br><small>Expanding: gRPC</small></p></li>
-    </ul>
-  </section>
+$html = $html.Replace('mdsubhpash-devops-engineer/fin-swarm', 'iamdevloperiii-coder/fin-swarm')
+$html = $html.Replace('23-project matrix', '24-project matrix')
 
-  <section id="about">
-    <div class="sec-head"><h2>Experience &amp; background</h2></div>
-    <ul class="list-rows">
-      <li><h3>2026</h3><p>DevOps and DevSecOps with AWS and AI certification, Python Life</p></li>
-      <li><h3>2026</h3><p>Applied AI prototypes including Fin-Swarm and RAG workflows</p></li>
-      <li><h3>2022â€“2023</h3><p>Operations Executive &amp; Deputy Manager, Fincare Small Finance Bank</p></li>
-      <li><h3>Finance</h3><p>Zone &amp; State Accountant, Faizan-e-Haleemi Organization</p></li>
-      <li><h3>2011â€“2013</h3><p>B.Com (Accounting &amp; Finance), Osmania University</p></li>
-    </ul>
-  </section>
-
-  <section id="contact">
-    <div class="sec-head"><h2>Contact</h2></div>
-    <div class="contact-grid">
-      <form id="cf">
-        <input name="n" required placeholder="Your name">
-        <input name="e" type="email" required placeholder="Your email">
-        <select name="r" aria-label="Role interest">
-          <option>Forward Deployed Engineer</option>
-          <option>AI Engineer</option>
-          <option>DevOps Engineer</option>
-          <option>Data Scientist</option>
-        </select>
-        <textarea name="m" required rows="4" placeholder="Project or role details"></textarea>
-        <button class="btn primary" type="submit">Open in email client</button>
-      </form>
-      <div class="contact-card">
-        <div><small style="color:var(--muted);display:block">Phone</small><a href="tel:+918143823453">+91 81438 23453</a></div>
-        <div><small style="color:var(--muted);display:block">WhatsApp</small><a href="https://wa.me/919492987918" target="_blank" rel="noopener">+91 94929 87918</a></div>
-        <div><small style="color:var(--muted);display:block">GitHub</small><a href="https://github.com/mdsubhpash-devops-engineer" target="_blank" rel="noopener">github.com/mdsubhpash-devops-engineer</a></div>
-        <div><small style="color:var(--muted);display:block">Email</small><a href="mailto:mdsubhanpasha@gmail.com">mdsubhanpasha@gmail.com</a></div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="wrap">
-  <span>Â© 2026 Mohammad Subhan Pasha</span>
-  <span>Built for clarity, speed, and production reliability</span>
-</footer>
-
-<script>
-const $ = id => document.getElementById(id);
-
-function scoreFraud(){
-  const m = +$('m').value, r = +$('r').value, s = Math.round(.65*m + .35*r);
-  $('mo').textContent = m; $('ro').textContent = r; $('s').textContent = s;
-  const v = $('v');
-  v.textContent = s < 40 ? 'ALLOW' : s < 70 ? 'REVIEW' : 'BLOCK';
-  v.style.color = s < 40 ? 'var(--accent)' : s < 70 ? 'var(--warn)' : 'var(--danger)';
-}
-$('m').oninput = $('r').oninput = scoreFraud;
-scoreFraud();
-
-const CMDS = {
-  help: 'Commands: skills, projects, contact',
-  skills: 'RAG, agents, SQL copilot, LLM evals, guardrails, FastAPI, Docker, CI/CD',
-  projects: 'Fin-Swarm, Prompt firewall, Agent FinOps dashboard, RAG knowledge engine, LLM eval harness',
-  contact: 'Call +91 81438 23453 Â· WhatsApp +91 94929 87918'
-};
-$('cmd').addEventListener('keydown', e => {
-  if (e.key !== 'Enter') return;
-  const q = e.target.value.trim().toLowerCase();
-  $('out').textContent = CMDS[q] || 'Unknown command. Type help.';
-  e.target.value = '';
-});
-
-const ROLES = [
-  { id:'all', name:'All roles', focus:'Every project across all four engineering tracks.', projects:[] },
-  { id:'fde', name:'Forward Deployed Engineer', focus:'Understand the client problem, then build and deploy the answer.', projects:[
-    ['On-premise systems integration','Air-gapped client infrastructure deployment.','Kubernetes, Bash, Docker, Ansible, Linux'],
-    ['Incident war room','Live incident triage and performance tuning.','Prometheus, Grafana, Sysdig, Logstash'],
-    ['Client ETL and ingestion pipelines','Harmonizing data from legacy sources.','Python, Kafka, PostgreSQL, Airflow'],
-    ['Legacy-to-cloud migration','Bare metal to hybrid cloud, zero downtime.','AWS, Azure, Terraform, Docker Swarm'],
-    ['Customer-facing API gateway','Secure client access integrations.','NGINX, FastAPI, OAuth2, Vault']
-  ]},
-  { id:'ai', name:'AI Engineer', focus:'Retrieval, agents, and reliable model serving.', projects:[
-    ['Fin-Swarm','Fraud detection API with read-only SQL copilot.','Python, FastAPI, LangGraph','https://github.com/iamdevloperiii-coder/fin-swarm'],
-    ['Enterprise RAG and GenAI system','Open-source LLMs with vector search.','PyTorch, LangChain, LlamaIndex, Qdrant'],
-    ['Object detection and tracking','Multi-object tracking and video segmentation.','PyTorch, YOLOv8, OpenCV, DeepSORT'],
-    ['Model quantization engine','FP16 and INT8 optimization.','TensorRT, ONNX Runtime, CUDA, OpenVINO'],
-    ['Inference microservices','Low-latency serving endpoints.','Triton, FastAPI, gRPC, Docker'],
-    ['MLOps and drift monitoring','Retraining and feature drift tracking.','MLflow, DVC, Weights & Biases'],
-    ['Clinical NER','Entity extraction from clinical documents.','BioBERT, spaCy, Hugging Face']
-  ]},
-  { id:'devops', name:'DevOps Engineer', focus:'Repeatable delivery, observability, and security.', projects:[
-    ['CI/CD and release automation','Multi-stage automated pipelines.','GitHub Actions, GitLab CI, Jenkins, SonarQube'],
-    ['Multi-region infrastructure as code','Reproducible cloud provisioning.','Terraform, AWS, Ansible, Packer'],
-    ['Kubernetes orchestration','High-availability microservice clusters.','EKS, GKE, Helm, Istio, KEDA'],
-    ['Observability platform','Tracing and metric aggregation.','Prometheus, Grafana, ELK, Jaeger'],
-    ['Zero-trust secrets pipeline','Hardened container security.','Vault, AWS IAM, OPA, Aqua']
-  ]},
-  { id:'ds', name:'Data Scientist', focus:'Applied machine learning with a finance background.', projects:[
-    ['House price regression','Model stacking and target encoding.','XGBoost, LightGBM, CatBoost, Optuna'],
-    ['Credit default risk','Imbalanced classification.','LightGBM, SMOTE-Tomek, K-Fold'],
-    ['Demand forecasting','Multi-site retail time series.','Prophet, LightGBM, SARIMAX'],
-    ['Churn prediction with SHAP','Explainable retention analytics.','XGBoost, scikit-survival, SHAP'],
-    ['Financial fraud and anomaly detection','Cost-sensitive transaction risk models.','Isolation Forest, Random Forest, XGBoost'],
-    ['Hybrid recommender','Collaborative and content-based ranking.','SVD, ALS, LightFM, PySpark'],
-    ['A/B testing framework','Experiment design and conversion metrics.','SciPy, Statsmodels, Tableau']
-  ]}
-];
-ROLES[0].projects = ROLES.slice(1).flatMap(r => r.projects);
-
-function showRole(id){
-  const r = ROLES.find(x => x.id === id) || ROLES[0];
-  $('tabs').replaceChildren(...ROLES.map(x => {
-    const b = document.createElement('button');
-    b.textContent = x.id + '.py';
-    b.title = x.name;
-    b.setAttribute('aria-pressed', x.id === r.id);
-    b.onclick = () => showRole(x.id);
-    return b;
-  }));
-  $('focus').textContent = '# ' + r.name + ': ' + r.focus;
-  $('list').innerHTML = r.projects.map(([t,d,g,u]) =>
-    '<li class="proj-item"><h3>'+t+'</h3><p>'+d+'</p><div class="tags">'+g+'</div>' +
-    (u ? '<a class="proj-link" href="'+u+'" target="_blank" rel="noopener">View code â†’</a>' : '') + '</li>'
-  ).join('');
-}
-showRole('all');
-
-const titles = ['Forward Deployed Engineer','Applied AI Engineer','DevOps Engineer','Data Scientist'];
-let ti = 0;
-setInterval(() => { ti = (ti + 1) % titles.length; $('role-cycle').textContent = titles[ti]; }, 2600);
-
-addEventListener('scroll', () => {
-  const max = document.documentElement.scrollHeight - innerHeight || 1;
-  $('bar').style.width = (scrollY / max) * 100 + '%';
-});
-$('mb').onclick = () => $('mb').setAttribute('aria-expanded', $('nl').classList.toggle('open'));
-$('nl').onclick = () => { $('nl').classList.remove('open'); $('mb').setAttribute('aria-expanded', false); };
-$('cf').onsubmit = e => {
-  e.preventDefault();
-  const d = new FormData(e.target);
-  location.href = 'mailto:mdsubhanpasha@gmail.com?subject=' + encodeURIComponent('Role: ' + d.get('r')) +
-    '&body=' + encodeURIComponent(d.get('m') + '\n\n' + d.get('n') + ' (' + d.get('e') + ')');
-};
-</script>
-<section id="fin-swarm" style="max-width:900px;margin:60px auto;padding:32px;border:1px solid #30363d;border-radius:16px;background:#0d1117;color:#e6edf3;font-family:Arial,sans-serif;">
-  <p style="color:#58a6ff;letter-spacing:2px;font-size:13px;">FEATURED PROJECT</p>
-  <h2 style="font-size:36px;margin:8px 0;">Fin-Swarm™</h2>
-  <p style="font-size:18px;"><em>Fraud hides in the combination. So does intelligence.</em></p>
-  <p>One transaction. Nine signals. Three decisions: <strong>ALLOW, REVIEW, or BLOCK</strong>. Every block is accompanied by a reason.</p>
-  <p>Fin-Swarm is a real-time financial fraud detection API. A large amount alone can be genuine. Night alone can be genuine. International alone can be genuine. Fraud appears when weak signals combine: high amount + night + international + far from home + unusual spending pattern.</p>
-  <ul>
-    <li><strong>Dataset:</strong> 50,000 transactions, 49,000 normal, 1,000 fraud, 2% fraud rate</li>
-    <li><strong>Signals:</strong> amount, hour, day, international, velocity, average spending, distance from home</li>
-    <li><strong>Engineered features:</strong> amount_ratio and is_night, found through SHAP analysis</li>
-    <li><strong>Endpoints:</strong> GET /health, POST /predict, POST /copilot</li>
-    <li><strong>Copilot:</strong> read-only SQL SELECT queries for analysts, non-SELECT rejected</li>
-    <li><strong>Verified fraud case:</strong> 95,000 international night transaction, probability 1.0, BLOCKED with 6 risk factors</li>
-    <li><strong>Verified normal case:</strong> 500 domestic transaction, probability 0.0, ALLOWED</li>
-    <li><strong>Stack:</strong> Python, FastAPI, scikit-learn, SQLite, Docker, pytest, GitHub Actions CI</li>
-  </ul>
-  <p>Not a notebook model. A deployable decision system: trained model, REST API, explainable decisions, analyst SQL copilot, tests, Docker, and CI.</p>
-  <a href="https://github.com/iamdevloperiii-coder/fin-swarm" target="_blank" style="display:inline-block;padding:12px 20px;background:#238636;color:white;border-radius:8px;text-decoration:none;font-weight:bold;">View Fin-Swarm on GitHub</a>
-  <p style="margin-top:24px;color:#8b949e;font-size:13px;">Fin-Swarm™ is an original project by mdsubhanpasha.<br>Copyright © 2026 mdsubhanpasha. All rights reserved.</p>
-</section>
-</body>
-</html>
-
-
+[IO.File]::WriteAllText($path, $html, (New-Object Text.UTF8Encoding $false))
+Write-Host 'index.html updated. Backup: index.html.bak'
