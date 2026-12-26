@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -116,7 +117,9 @@ input:not([type=range]),select,textarea{width:100%;padding:12px 14px;border-radi
 .contact-card a{color:var(--accent);text-decoration:none}
 footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
-@media(max-width:840px){\n  .wrap{padding:0 20px}\n  .hero{padding:54px 0 42px;gap:32px}
+@media(max-width:840px){
+  .wrap{padding:0 20px}
+  .hero{padding:54px 0 42px;gap:32px}
   .hero,.two-col,.contact-grid{grid-template-columns:1fr}
   .list-rows li{grid-template-columns:1fr;gap:6px}
   .burger{display:inline-flex}
@@ -159,7 +162,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
     </div>
 
     <aside class="portrait-card">
-      <img id="avatar" src="" alt="Mohammad Subhan Pasha">
+      <img id="avatar" src="profile.png" alt="Mohammad Subhan Pasha">
       <div class="portrait-foot">
         <span>mohammad_subhan_pasha</span>
         <span class="status">● Open to work</span>
@@ -281,10 +284,6 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
 
 <script>
 const $ = id => document.getElementById(id);
-
-// Paste your data:image/jpeg;base64,... string below if hosting as a single file
-const AVATAR_SRC = "";
-if (AVATAR_SRC) $('avatar').src = AVATAR_SRC;
 
 function scoreFraud(){
   const m = +$('m').value, r = +$('r').value, s = Math.round(.65*m + .35*r);
