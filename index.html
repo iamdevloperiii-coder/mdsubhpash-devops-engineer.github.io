@@ -1,52 +1,127 @@
-$ErrorActionPreference = 'Stop'
-$path = (Resolve-Path .\index.html).Path
-Copy-Item $path "$path.bak" -Force
-$html = [IO.File]::ReadAllText($path, [Text.Encoding]::UTF8)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammad Subhan Pasha &mdash; Forward Deployed Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#252b34;--muted:#68717c;--line:#ddd8ce;--accent:#85642f}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 "Plus Jakarta Sans",system-ui,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;flex-wrap:wrap;gap:18px;padding-block:14px}
+nav a{text-decoration:none;font-weight:600}nav a:first-child{margin-right:auto}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 18px}
+h1{font-size:clamp(42px,6vw,68px)}h2{font-size:36px}h3{margin:0 0 6px;font-size:15.5px}
+section{padding:54px 0;border-top:1px solid var(--line)}
+.hero{display:flex;flex-wrap:wrap-reverse;gap:40px;align-items:center;border:0}
+.hero>div{flex:1 1 420px}.hero img{width:min(100%,320px);aspect-ratio:4/5;object-fit:cover;border-radius:18px}
+.btn{display:inline-block;margin:0 8px 8px 0;padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;font:inherit;cursor:pointer}
+.primary{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+form{display:grid;gap:12px;max-width:560px}
+input,select,textarea{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font:inherit}
+footer{padding:30px 20px;border-top:1px solid var(--line);color:var(--muted)}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a href="#home">MSP</a><a href="#work">Work</a><a href="#fin-swarm">Fin-Swarm</a><a href="#roles">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a><a href="resume.pdf" download>Resume</a>
+</div></nav>
+<main class="wrap">
+<section class="hero" id="home">
+  <div>
+    <p><strong>Forward Deployed Engineer &middot; AI &middot; Cloud &middot; Data</strong></p>
+    <h1>Systems that ship and hold up in production.</h1>
+    <p><strong>Mohammad Subhan Pasha</strong> bridges finance-grade rigor with applied AI, cloud automation, and statistical modeling.</p>
+    <p>10+ years across banking operations, forex, ERP systems, solar project management, and GST/TDS compliance &mdash; now building production-minded AI, DevOps, and analytics workflows.</p>
+    <a class="btn primary" href="https://wa.me/919492987918">WhatsApp</a><a class="btn" href="tel:+918143823453">Call</a><a class="btn" href="https://github.com/mdsubhpash-devops-engineer">GitHub</a><a class="btn" href="https://linkedin.com/in/subhanpasha">LinkedIn</a>
+    <p>India &middot; Open to remote (US / UK hours) &middot; Open to work</p>
+  </div>
+  <img src="profile.png" alt="Mohammad Subhan Pasha">
+</section>
 
-# Fix broken characters (mojibake)
-$cp = [Text.Encoding]::GetEncoding(1252)
-$html = [regex]::Replace($html, '[\u00C2-\u00F0][\u0080-\u00BF\u0152-\u0192\u02C6\u02DC\u2013-\u2122]{1,3}',
-  { param($m) [Text.Encoding]::UTF8.GetString($cp.GetBytes($m.Value)) })
+<section id="work">
+  <h2>Selected work</h2>
+  <div class="grid">
+    <div class="card"><h3>Fin-Swarm&trade;</h3><p>Fraud detection API with a read-only SQL copilot, audit logs, and ALLOW / REVIEW / BLOCK decisions.</p></div>
+    <div class="card"><h3>Prompt firewall &amp; PII redaction</h3><p>Screens unsafe prompts and masks sensitive fields prior to inference.</p></div>
+    <div class="card"><h3>Agent FinOps dashboard</h3><p>Tracks token spend, latency, and call volume across models and agents.</p></div>
+    <div class="card"><h3>RAG knowledge engine</h3><p>Document-grounded retrieval with source citations and evaluation checks.</p></div>
+    <div class="card"><h3>LLM eval harness</h3><p>Automated regression gates that block releases on quality drops.</p></div>
+  </div>
+</section>
 
-$section = @'
+<section id="fin-swarm">
+  <h2>Fin-Swarm&trade;</h2>
+  <p><em>Fraud hides in the combination.</em> One transaction. Nine signals. Three decisions: <strong>ALLOW, REVIEW, or BLOCK</strong>. Every block is accompanied by a reason.</p>
+  <p>A large amount, a night payment, or an international payment alone can be genuine. Fraud appears when weak signals combine.</p>
+  <div class="grid">
+    <div class="card"><h3>The problem</h3><p>Rule-only systems block genuine customers and miss new fraud. Model-only scores do not explain why.</p></div>
+    <div class="card"><h3>Dataset</h3><p>50,000 transactions: 49,000 normal, 1,000 fraud (2%).</p></div>
+    <div class="card"><h3>Signals</h3><p>Amount, hour, day, international flag, 24-hour velocity, 30-day average, distance from home. SHAP-led features: amount_ratio and is_night.</p></div>
+    <div class="card"><h3>Verified cases</h3><p>95,000 international night payment: probability 1.0, BLOCKED with 6 risk factors. 500 domestic payment: probability 0.0, ALLOWED.</p></div>
+    <div class="card"><h3>API and SQL copilot</h3><p>GET /health, POST /predict, POST /copilot. Read-only SELECT queries; others are rejected.</p></div>
+    <div class="card"><h3>Stack</h3><p>Python, FastAPI, scikit-learn, SQLite, Docker, pytest, GitHub Actions CI.</p></div>
+  </div>
+  <a class="btn primary" href="https://github.com/iamdevloperiii-coder/fin-swarm">View Fin-Swarm on GitHub</a>
+  <p>&copy; 2026 mdsubhanpasha. All rights reserved.</p>
+</section>
 
-  <section id="fin-swarm">
-    <div class="sec-head">
-      <h2>Fin-Swarm&trade;</h2>
-      <span class="sec-note">Featured project &middot; Fraud hides in the combination</span>
-    </div>
-    <p class="lead">One transaction. Nine signals. Three decisions: <strong>ALLOW, REVIEW, or BLOCK</strong>. Every block is accompanied by a reason.</p>
-    <p>Fin-Swarm is a real-time financial fraud detection API built by Mohammad Subhan Pasha. A large amount alone can be genuine. A night transaction alone can be genuine. An international transaction alone can be genuine. Fraud appears when weak signals combine: high amount + night + international + far from home + unusual spending pattern. Fin-Swarm reads all signals together instead of judging one field at a time.</p>
-    <div class="grid-5">
-      <article class="card"><h3>The problem</h3><p>Rule-only systems block genuine customers and miss new fraud. Model-only systems give a score, but teams ask: why was this blocked?</p></article>
-      <article class="card"><h3>Dataset</h3><p>50,000 transactions. 49,000 normal, 1,000 fraud. A 2% fraud rate, a realistic imbalanced classification problem.</p></article>
-      <article class="card"><h3>Input signals</h3><p>Amount, hour, day of week, international flag, transactions in last 24 hours, 30-day average amount, and distance from home.</p></article>
-      <article class="card"><h3>Engineered features</h3><p>SHAP analysis revealed amount_ratio and is_night. A 95,000 payment is normal for one customer and shocking for another; the ratio captures personal abnormality.</p></article>
-      <article class="card"><h3>Decision logic</h3><p>Low probability: ALLOW. Medium: REVIEW by an analyst. High: BLOCK, always with named risk factors, never just a score.</p></article>
-      <article class="card"><h3>Verified fraud case</h3><p>95,000, hour 3, international, far from home, high velocity. Result: probability 1.0, BLOCKED, with 6 risk factors.</p></article>
-      <article class="card"><h3>Verified normal case</h3><p>500, hour 14, domestic, near home, normal velocity. Result: probability 0.0, ALLOWED.</p></article>
-      <article class="card"><h3>API endpoints</h3><p>GET /health for model and database status. POST /predict for decision and reasons. POST /copilot for analyst queries.</p></article>
-      <article class="card"><h3>SQL copilot</h3><p>Analysts run read-only SELECT queries on transactions. Non-SELECT queries are rejected. Example result: 49,000 normal vs 1,000 fraud.</p></article>
-      <article class="card"><h3>Explainability</h3><p>Every BLOCK and REVIEW returns human-readable risk factors. SHAP analysis shows which features drive predictions.</p></article>
-      <article class="card"><h3>Evaluation</h3><p>Hard-case evals with ambiguous fraud and travel-normal cases, plus evaluation on a real credit card fraud dataset.</p></article>
-      <article class="card"><h3>Tech stack</h3><p>Python, FastAPI, scikit-learn, SQLite, Docker, pytest, and GitHub Actions CI that builds the image on every push.</p></article>
-    </div>
-    <p style="margin-top:22px">Not a notebook model. A deployable decision system: trained model, REST API, explainable decisions, analyst SQL copilot, tests, Docker, and CI. That is the difference between a model and a product.</p>
-    <div class="cta-row">
-      <a class="btn primary" href="https://github.com/iamdevloperiii-coder/fin-swarm" target="_blank" rel="noopener">View Fin-Swarm&trade; on GitHub</a>
-    </div>
-    <p class="meta-line">Fin-Swarm&trade; is an original project by Mohammad Subhan Pasha &middot; Copyright &copy; 2026 mdsubhanpasha &middot; All rights reserved</p>
-  </section>
-'@
+<section id="roles"><h2>Projects by role</h2><div id="list"></div></section>
 
-# Remove any old Fin-Swarm section, then insert after "Selected work"
-$html = [regex]::Replace($html, '(?s)\s*<section id="fin-swarm".*?</section>', '')
-$work = [regex]::Match($html, '(?s)<section id="work">.*?</section>')
-if (-not $work.Success) { throw 'Work section not found' }
-$html = $html.Insert($work.Index + $work.Length, "`r`n" + $section)
+<section id="skills">
+  <h2>Technical skills</h2>
+  <div class="grid">
+    <div class="card"><h3>Cloud &amp; DevOps</h3><p>AWS, Terraform, Docker, Kubernetes, Jenkins, GitHub Actions, Prometheus, Grafana. Expanding: Azure, Istio, KEDA</p></div>
+    <div class="card"><h3>ML &amp; AI</h3><p>RAG, Gemini API, scikit-learn, LangGraph. Expanding: PyTorch, TensorRT, Triton</p></div>
+    <div class="card"><h3>Data &amp; Analytics</h3><p>Isolation Forest, SQL, pandas, Kaggle benchmarking. Expanding: Prophet, SHAP, PySpark</p></div>
+    <div class="card"><h3>Systems &amp; Languages</h3><p>Python, Bash, YAML, Linux, FastAPI. Expanding: gRPC</p></div>
+  </div>
+</section>
 
-$html = $html.Replace('mdsubhpash-devops-engineer/fin-swarm', 'iamdevloperiii-coder/fin-swarm')
-$html = $html.Replace('23-project matrix', '24-project matrix')
+<section id="about">
+  <h2>Experience &amp; background</h2>
+  <p><strong>2026</strong> &mdash; DevOps and DevSecOps with AWS and AI certification, Python Life<br>
+  <strong>2026</strong> &mdash; Applied AI prototypes including Fin-Swarm and RAG workflows<br>
+  <strong>2022&ndash;2023</strong> &mdash; Operations Executive &amp; Deputy Manager, Fincare Small Finance Bank<br>
+  <strong>Finance</strong> &mdash; Zone &amp; State Accountant, Faizan-e-Haleemi Organization<br>
+  <strong>2011&ndash;2013</strong> &mdash; B.Com (Accounting &amp; Finance), Osmania University</p>
+</section>
 
-[IO.File]::WriteAllText($path, $html, (New-Object Text.UTF8Encoding $false))
-Write-Host 'index.html updated. Backup: index.html.bak'
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Phone: <a href="tel:+918143823453">+91 81438 23453</a> &middot; WhatsApp: <a href="https://wa.me/919492987918">+91 94929 87918</a> &middot; <a href="mailto:mdsubhanpasha@gmail.com">mdsubhanpasha@gmail.com</a></p>
+  <form id="cf">
+    <input name="n" required placeholder="Your name">
+    <input name="e" type="email" required placeholder="Your email">
+    <select name="r" aria-label="Role interest"><option>Forward Deployed Engineer</option><option>AI Engineer</option><option>DevOps Engineer</option><option>Data Scientist</option></select>
+    <textarea name="m" required rows="4" placeholder="Project or role details"></textarea>
+    <button class="btn primary">Open in email client</button>
+  </form>
+</section>
+</main>
+<footer class="wrap">&copy; 2026 Mohammad Subhan Pasha</footer>
+<script>
+const roles = {
+ "Forward Deployed Engineer":"On-premise systems integration|Incident war room|Client ETL and ingestion pipelines|Legacy-to-cloud migration|Customer-facing API gateway",
+ "AI Engineer":"Fin-Swarm|Enterprise RAG and GenAI system|Object detection and tracking|Model quantization engine|Inference microservices|MLOps and drift monitoring|Clinical NER",
+ "DevOps Engineer":"CI/CD and release automation|Multi-region infrastructure as code|Kubernetes orchestration|Observability platform|Zero-trust secrets pipeline",
+ "Data Scientist":"House price regression|Credit default risk|Demand forecasting|Churn prediction with SHAP|Financial fraud and anomaly detection|Hybrid recommender|A/B testing framework"
+};
+document.getElementById('list').innerHTML = '<div class="grid">' + Object.entries(roles).map(([r,p]) =>
+  '<div class="card"><h3>' + r + '</h3><p>' + p.split('|').join('<br>') + '</p></div>').join('') + '</div>';
+document.getElementById('cf').onsubmit = e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  location.href = 'mailto:mdsubhanpasha@gmail.com?subject=' + encodeURIComponent('Role: ' + d.get('r')) +
+    '&body=' + encodeURIComponent(d.get('m') + '\n\n' + d.get('n') + ' (' + d.get('e') + ')');
+};
+</script>
+</body>
+</html>
