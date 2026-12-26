@@ -146,7 +146,8 @@ function show(id){const r=ROLES.find(x=>x.id===id);
 $('tabs').replaceChildren(...ROLES.map(x=>{const t=document.createElement('button');t.textContent=x.id+'.py';t.title=x.name;t.setAttribute('aria-pressed',x.id===id);t.onclick=()=>show(x.id);return t}));
 $('focus').textContent='# '+r.name+': '+r.focus;
 $('list').innerHTML=r.projects.map(([t,d,g,u])=>'<li><h3>'+t+'</h3><p>'+d+'<br><small>'+g+'</small><br>'+(u?'<a href="'+u+'" target="_blank" rel="noopener">Prototype: view code</a>':'<small>Roadmap</small>')+'</p></li>').join('')}
-show('fde');
+ROLES.unshift({id:'all',name:'All roles',focus:'Every project across the four roles.',projects:ROLES.flatMap(r=>r.projects)});
+show('all');
 
 $('mb').onclick=()=>$('mb').setAttribute('aria-expanded',$('nl').classList.toggle('on'));
 $('nl').onclick=()=>{$('nl').classList.remove('on');$('mb').setAttribute('aria-expanded',false)};
