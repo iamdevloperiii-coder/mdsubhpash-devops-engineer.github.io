@@ -27,6 +27,7 @@ section{padding:54px 0;border-top:1px solid var(--line)}
 form{display:grid;gap:12px;max-width:560px}
 input,select,textarea{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font:inherit}
 footer{padding:30px 20px;border-top:1px solid var(--line);color:var(--muted)}
+a.card{color:var(--ink);text-decoration:none}a.card:hover{border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -49,7 +50,7 @@ footer{padding:30px 20px;border-top:1px solid var(--line);color:var(--muted)}
 <section id="work">
   <h2>Selected work</h2>
   <div class="grid">
-    <div class="card"><h3>Fin-Swarm&trade;</h3><p>Fraud detection API with a read-only SQL copilot, audit logs, and ALLOW / REVIEW / BLOCK decisions.</p></div>
+    <a class="card" href="#fin-swarm"><h3>Fin-Swarm&trade;</h3><p>Fraud detection API with a read-only SQL copilot, audit logs, and ALLOW / REVIEW / BLOCK decisions.</p><p><strong>View details &rarr;</strong></p></a>
     <div class="card"><h3>Prompt firewall &amp; PII redaction</h3><p>Screens unsafe prompts and masks sensitive fields prior to inference.</p></div>
     <div class="card"><h3>Agent FinOps dashboard</h3><p>Tracks token spend, latency, and call volume across models and agents.</p></div>
     <div class="card"><h3>RAG knowledge engine</h3><p>Document-grounded retrieval with source citations and evaluation checks.</p></div>
